@@ -45,7 +45,7 @@
 
   <main id="main" class="narrow doc">
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: December 2, 2026</div>
+    <div class="updated">Last updated: December 29, 2026</div>
     <p>pocket planter is operated by Melted Lipstick, LLC ("we", "us"), based in Knoxville, Tennessee, USA. This policy explains what data the pocket planter app and website collect, why, who processes it for us, how long we keep it, and the choices you have. We wrote it to match exactly what the app does.</p>
     <p>Short version: we collect what we need to care for your plants (your account, your plants, rooms and care logs, and optionally your location and photos), we keep a simple record of which features you use so we can improve the app, we do not sell or share personal data for advertising, we do not include any third-party analytics or ad SDKs, and you can delete everything from inside the app.</p>
 
@@ -65,12 +65,13 @@
     <p class="lead">Location and weather (optional)</p>
     <ul>
       <li>If you allow it, the app reads your approximate location (low accuracy) once and stores the coordinates and city name in your profile. It uses them to fetch local weather (temperature, rain, frost) so watering and care advice fit where your plants live.</li>
-      <li>Coordinates are sent to OpenWeather to get the forecast. You can decline or revoke location access at any time in your phone settings; the app keeps working with generic advice.</li>
+      <li>The app sends the coordinates straight to OpenWeather to get the forecast, so OpenWeather can also see your IP address. You can decline or revoke location access at any time in your phone settings; the app keeps working with generic advice.</li>
     </ul>
     <p class="lead">Photos and plant identification (optional)</p>
     <ul>
       <li>Photos you take or pick (plant photos, room photos and your profile photo) are uploaded to our file storage at Supabase and shown in the app.</li>
       <li>Photo files are stored privately. Only your signed-in account can open them, through short-lived links the app creates when it shows a photo. If you send a plant-sitter email, the photos in it use links that stop working after 14 days.</li>
+      <li>If we have no picture of a plant species, the app looks for one at iNaturalist, a public nature database. It sends only the species name, not your data, though like any website iNaturalist can see your IP address.</li>
       <li>When you use scan, identify or diagnose, the photo is sent through our server to Kindwise (Plant.id), a plant identification service, which returns species suggestions and health findings. Photos sent for identification are not labelled with your name or email. We count how many identifications you make each day to apply fair-use limits.</li>
     </ul>
     <p class="lead">Ask planter (AI assistant, optional)</p>
@@ -88,7 +89,8 @@
     </ul>
     <p class="lead">Email and feedback</p>
     <ul>
-      <li>We send transactional emails only: account emails (confirmation, password reset), plant-sitter hand-offs you request, waitlist confirmations, and replies to your feedback. If you use "send feedback" in the app, your message, category, app version, device model and system version, and account email are stored so we can reply.</li>
+      <li>We send transactional emails only: account emails (confirmation, password reset), plant-sitter hand-offs you request, waitlist confirmations, and replies to your feedback. When an account is created, we get an internal email with its address, so we know the app has a new user. If you use "send feedback" in the app, your message, category, app version, device model and system version, and account email are stored so we can reply.</li>
+      <li>If you ask a friend to look after your plants, we store the name and email address you type for that person with your trip, and use them only to send the hand-off you asked for. Please tell your friend first. They can write to us to have their details deleted.</li>
     </ul>
     <p class="lead">Beta testing</p>
     <ul>
@@ -131,7 +133,8 @@
       <li>Anthropic, Claude API (AI assistant, United States): chat messages, attached photos and context summaries.</li>
       <li>Google, Gemini API (backup AI assistant, United States): the same chat data, only when Claude is unavailable.</li>
       <li>Kindwise, Plant.id (plant identification, Czech Republic): photos sent for identification or diagnosis.</li>
-      <li>OpenWeather (weather forecasts, United Kingdom): approximate coordinates. OpenWeather states it does not store request parameters.</li>
+      <li>OpenWeather (weather forecasts, United Kingdom): approximate coordinates and your IP address. OpenWeather states it does not store request parameters.</li>
+      <li>iNaturalist (public plant photos, United States): the name of a plant species and your IP address, only when we have no picture of our own. It is a public service, not a processor working for us.</li>
       <li>Resend (email delivery, United States): email address and the content of emails we send you.</li>
       <li>Expo (app updates, United States): an anonymous install identifier used to deliver app updates.</li>
       <li>GitHub (website hosting, United States): visitor IP addresses in server logs.</li>
@@ -141,7 +144,9 @@
     <p>We do not sell personal data, and we do not share it with data brokers or advertisers.</p>
 
     <h2>6. international transfers</h2>
-    <p>We are based in the United States and most of our providers process data there. If you use the app from the European Economic Area, the United Kingdom or Switzerland, your data is transferred to the United States. Where required, those transfers rely on the European Commission's Standard Contractual Clauses in our providers' data processing agreements and, for certified providers (including Google), the EU-US Data Privacy Framework and its UK and Swiss extensions.</p>
+    <p>We are based in the United States and most of our providers process data there. Wherever you live, your data is stored in the United States, photos sent for identification go to the Czech Republic, and approximate coordinates go to the United Kingdom for the weather. If you use the app from the European Economic Area, the United Kingdom or Switzerland, your data is transferred to the United States. Where required, those transfers rely on the European Commission's Standard Contractual Clauses in our providers' data processing agreements and, for certified providers (including Google), the EU-US Data Privacy Framework and its UK and Swiss extensions.</p>
+    <p>If you live in Australia: the privacy laws of those countries may differ from Australian law. You can ask us for a copy of your data, a correction or deletion, or send us a complaint, at hello@pocketplanter.app. We answer within 30 days.</p>
+    <p>If you live in Canada: this means that your data is processed outside your province and outside Canada. While it is in another country it is subject to the laws of that country, and courts, law enforcement and national security authorities there may be able to get access to it. You can complain to us, to the Office of the Privacy Commissioner of Canada or, in Quebec, to the Commission d'accès à l'information.</p>
 
     <h2>7. how long we keep data</h2>
     <ul>
@@ -168,7 +173,7 @@
     </ul>
 
     <h2>9. security</h2>
-    <p>All traffic uses HTTPS/TLS. Passwords are stored only as salted hashes. Database access is protected by row-level security so you can only read and change your own rows. API keys for our providers live on our servers, never in the app. No system is perfectly secure; if we learn of a breach affecting your data we will notify you as the law requires.</p>
+    <p>All traffic uses HTTPS/TLS. Passwords are stored only as salted hashes. Database access is protected by row-level security so you can only read and change your own rows. The keys to your data, to the AI providers and to the email service live on our servers, never in the app. The only provider keys inside the app are ones that by themselves give no access to your data, such as the one that asks for a weather forecast. No system is perfectly secure; if we learn of a breach affecting your data we will notify you as the law requires.</p>
 
     <h2>10. children</h2>
     <p>The app is for people aged 18 and over. It is not directed to children under 13 and we do not knowingly collect personal data from them. If you believe a child has created an account, email us and we will delete it.</p>
@@ -178,6 +183,7 @@
 
     <h2>12. contact</h2>
     <p>Melted Lipstick, LLC, Knoxville, Tennessee, USA</p>
+    <p>Person responsible for privacy: Stephanie Holanda Klahre, owner of Melted Lipstick, LLC.</p>
     <p>Email: hello@pocketplanter.app</p>
 
   </main>
